@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>쉐프 캐서린 | AI 맞춤형 레시피 추천 서비스</title>
+  <meta name="description" content="AI와 전문가가 함께 만드는 당신만을 위한 맞춤 레시피. 건강 목표, 선호 음식, 체질을 고려한 완전한 1:1 맞춤 식단을 무료로 체험해보세요." />
+  <meta name="keywords" content="맞춤형 식단, AI 레시피, 건강 식단, 개인 맞춤 요리, 영양사 추천, 식단 관리" />
+  <meta property="og:title" content="쉐프 캐서린 | AI 맞춤형 레시피 추천 서비스" />
+  <meta property="og:description" content="AI와 전문가가 함께 만드는 당신만을 위한 맞춤 레시피. 건강 목표, 선호 음식, 체질을 고려한 완전한 1:1 맞춤 식단을 무료로 체험해보세요." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://chefcatherine.ai.kr" />
+  <meta property="og:image" content="https://chefcatherine.ai.kr/og-image.jpg" />
+  <meta name="twitter:card" content="summary_large_image" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;600;700&family=Noto+Serif+KR:wght@600;700&display=swap" rel="stylesheet" />
+  
+  <!-- Structured Data -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "쉐프 캐서린",
+    "description": "AI와 전문가가 함께 만드는 맞춤형 레시피 추천 서비스",
+    "url": "https://chefcatherine.ai.kr",
+    "applicationCategory": "LifestyleApplication",
+    "operatingSystem": "Web",
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "KRW"
+    }
+  }
+  </script>
+
+  <style>
+    /* ===== Design Tokens (Warm Editorial × Modern Polish) ===== */
+    :root {
+      --bg: #F7F1EA;
+      --bg-soft: #FBF7F2;
+      --ink: #2C2A29;
+      --ink-2: #5F5A57;
+      --brand: #3E4A3A;
+      --brand-2: #5A6C58;
+      --accent: #CB6D51;
+      --card: #ffffff;
+      --border: #E6E0D8;
+
+      --radius-lg: 20px;
+      --radius-xl: 28px;
+      --shadow-sm: 0 4px 16px rgba(0,0,0,0.06);
+      --shadow-md: 0 10px 32px rgba(0,0,0,0.09);
+
+      --font-sans: 'Noto Sans KR', system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+      --font-serif: 'Noto Serif KR', Georgia, 'Times New Roman', serif;
+
+      --container: 1200px;
+      --space-1: 8px;  --space-2: 12px;  --space-3: 16px;  --space-4: 20px;
+      --space-5: 24px; --space-6: 28px; --space-7: 36px; --space-8: 48px;
+      --space-9: 64px; --space-10: 96px; --space-11: 120px;
+    }
+
+    /* ===== Base ===== */
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: var(--font-sans);
+      color: var(--ink);
+      background: linear-gradient(180deg, #fff 0%, var(--bg) 100%);
+    }
+    .container { max-width: var(--container); margin: 0 auto; padding: 0 var(--space-7); }
+    .section { padding: var(--space-10) 0; }
+    .text-center { text-align: center; }
+
+    /* Typography */
+    h1, h2, h3, h4 { margin: 0 0 var(--space-4); line-height: 1.25; }
+    .serif { font-family: var(--font-serif); letter-spacing: -0.02em; }
+    .headline-xl { font-size: clamp(2.2rem, 4vw, 3.3rem); font-weight: 700; }
+    .headline-lg { font-size: clamp(1.8rem, 3vw, 2.4rem); font-weight: 700; }
+    .headline-md { font-size: clamp(1.3rem, 2.4vw, 1.6rem); font-weight: 600; }
+    .subtle { color: var(--ink-2); }
+    p { line-height: 1.85; margin: 0 0 var(--space-4); }
+    .badge { display: inline-flex; align-items: center; gap: 8px; border: 1px solid var(--border); background: #fff; padding: 6px 12px; border-radius: 999px; font-size: .9rem; color: var(--ink-2); }
+
+    /* Accessibility / Focus */
+    a, button, input, select, summary { outline-color: var(--brand); }
+    .skip { position: absolute; left: -9999px; top: -9999px; }
+    .skip:focus { left: 16px; top: 16px; background: #fff; padding: 10px 14px; border-radius: 10px; box-shadow: var(--shadow-sm); }
+
+    /* ===== Masthead ===== */
+    .masthead { background: var(--bg-soft); border-bottom: 1px solid var(--border); }
+    .mast-inner { max-width: var(--container); margin:0 auto; padding: var(--space-7) var(--space-7); text-align:center; }
+    .mast-brand { font-family: var(--font-serif); font-size: clamp(1.6rem,3vw,2rem); letter-spacing: .02em; }
+    .mast-tagline { color: var(--ink-2); margin-top: 6px; font-size: .98rem; }
+    
+    /* Buttons */
+    .btn { display: inline-flex; align-items: center; justify-content: center; gap: 10px; padding: 14px 22px; border-radius: 999px; text-decoration: none; font-weight: 700; border: 1px solid transparent; transition: transform .1s ease, box-shadow .2s ease, background-color .2s ease; }
+    .btn:active { transform: translateY(1px); }
+    .btn-primary { background: var(--brand); color: #fff; box-shadow: var(--shadow-sm); }
+    .btn-primary:hover { background: var(--brand-2); }
+    .btn-ghost { background: transparent; color: var(--brand); border-color: var(--brand); }
+    .btn-ghost:hover { background: var(--brand); color: #fff; }
+    .btn-lg { padding: 16px 28px; font-size: 1.05rem; }
+
+    /* Panels & Grids */
+    .panel { background: #fff; border: 1px solid var(--border); border-radius: var(--radius-xl); padding: var(--space-7); box-shadow: var(--shadow-sm); }
+    .grid-2 { display: grid; gap: var(--space-8); grid-template-columns: 1fr 1fr; align-items: center; }
+    
+    /* Hero Section */
+    .hero-stats { display: flex; justify-content: center; gap: var(--space-8); margin-top: var(--space-8); flex-wrap: wrap; }
+    .hero-stat { text-align: center; }
+    .hero-stat .num { font-size: 1.8rem; font-weight: 700; font-family: var(--font-serif); color: var(--brand); }
+    .hero-stat .label { color: var(--ink-2); }
+
+    /* About Section */
+    .about-img { width: 100%; height: 460px; object-fit: cover; border-radius: var(--radius-xl); box-shadow: var(--shadow-md); }
+    .season-note { background: #fff7f3; border: 1px solid #ffe5db; color: #7a4b3d; padding: 12px 16px; border-radius: 14px; display: inline-block; margin-top: var(--space-4); font-size: 0.95rem; }
+
+    /* Steps Section */
+    .plan { background: #fff; border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
+    .steps { display: grid; gap: var(--space-5); margin-top: var(--space-8); }
+    .step { display: grid; grid-template-columns: 52px 1fr; gap: var(--space-4); align-items: start; text-align: left; max-width: 450px; margin: 0 auto; }
+    .step .num { width: 52px; height: 52px; border-radius: 50%; background: var(--brand); color: #fff; display: grid; place-items: center; font-weight: 700; font-size: 1.2rem; }
+    
+    /* Stories Section */
+    .trust { background: linear-gradient(180deg, var(--bg) 0%, #fff 100%); border-top: 1px solid var(--border); }
+    .stories-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: var(--space-6); }
+    .quote { background:#fff; border:1px solid var(--border); border-radius: var(--radius-lg); padding: var(--space-6); box-shadow: var(--shadow-sm); }
+    .quote em { font-style: normal; font-family: var(--font-serif); font-size: 1.1rem; line-height: 1.7; }
+    .quote-author { display: flex; align-items: center; gap: 12px; margin-top: var(--space-4); }
+    .quote-author .avatar { width: 40px; height: 40px; border-radius: 50%; background: var(--border); color: var(--ink-2); display: grid; place-items: center; font-weight: 600; }
+    
+    /* Final CTA - TEST */
+    .final-cta { background: red !important; color: #fff; }
+    .final-cta .panel { background: rgba(255,255,255,0.08); border-color: rgba(255,255,255,0.2); }
+    .final-cta .btn-primary { background: #fff; color: var(--brand); }
+    .final-cta .btn-primary:hover { background: #f0f0f0; }
+    
+    /* Footer */
+    footer { background: #2C2A29; color: #cfcfcf; padding: var(--space-8) 0; }
+
+    /* ===== Responsive ===== */
+    @media (max-width: 980px) {
+      .section { padding: var(--space-9) 0; }
+      .grid-2 { grid-template-columns: 1fr; }
+      .stories-grid { grid-template-columns: 1fr; }
+      .about-img { order: -1; height: 360px; }
+    }
+
+    /* ===== Scroll Animation ===== */
+    .animate-on-scroll {
+      opacity: 0;
+      transform: translateY(20px);
+      transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+    }
+    .animate-on-scroll.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  </style>
+  <style>
+    /* ULTRA FORCE - This must work */
+    section#start {
+      background: #3E4A3A !important;
+      background-color: #3E4A3A !important;
+    }
+    
+    #start {
+      background: #3E4A3A !important;
+    }
+    
+    [id="start"] {
+      background: #3E4A3A !important;
+    }
+  </style>
+</head>
+<body>
+  <a href="#main" class="skip">본문으로 바로가기</a>
+
+  <header class="masthead" aria-label="사이트 머리글">
+    <div class="mast-inner">
+      <div class="mast-brand">Chef Catherine</div>
+      <div class="mast-tagline">당신만을 위해 완성되는 식탁</div>
+    </div>
+  </header>
+
+  <main id="main">
+
+    <section class="section hero text-center" style="padding-top: var(--space-9)">
+      <div class="container">
+        <h1 class="serif headline-xl animate-on-scroll">오직 당신만을 위한 레시피가<br/>매일 새롭게 완성됩니다</h1>
+        <p class="subtle animate-on-scroll" style="max-width: 600px; margin: 0 auto var(--space-6); transition-delay: 100ms;">
+          선호 재료, 기피 재료, 건강 목표까지 모두 고려한 완전한 1:1 맞춤 레시피.<br/>
+          <strong>AI 분석과 전문가 검증을 거친 당신만의 건강 식단을 경험해 보세요.</strong>
+        </p>
+        <div class="animate-on-scroll" style="display: flex; justify-content: center; gap: var(--space-3); transition-delay: 200ms;">
+          <a class="btn btn-primary btn-lg" href="/survey">나만의 식단 추천받기</a>
+          <a class="btn btn-ghost btn-lg" href="#steps">어떻게 만들어지나요?</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="about" style="background: var(--bg); border-top: 1px solid var(--border);">
+        <div class="container grid-2">
+          <img class="about-img animate-on-scroll" src="https://images.unsplash.com/photo-1504754524776-8f4f37790ca0?q=80&w=1600&auto=format&fit=crop" alt="신선한 재료를 손질하는 손" loading="lazy"/>
+          <div class="animate-on-scroll" style="transition-delay: 150ms;">
+            <p class="badge">Personal Story</p>
+            <h2 class="serif headline-lg">안녕하세요,<br>당신의 식사를 설계하는 캐서린입니다.</h2>
+            <p>같은 영양소라도 개인마다 다르게 받아들여집니다. 체질, 선호도, 라이프스타일까지 모두 다르니까요. 그래서 저는 천편일률적인 식단 대신, 오직 당신만을 위한 레시피를 설계해 드립니다. AI의 정확한 분석과 영양사의 따뜻한 손길이 만나 완성되는 특별한 경험입니다.</p>
+            <p class="season-note">이달의 제철 : 단호박 · 버섯 · 배추 — 부드러운 조리와 담백한 양념으로 제철의 힘을 살려요.</p>
+          </div>
+        </div>
+    </section>
+
+    <section class="section plan" id="steps">
+      <div class="container text-center">
+        <h2 class="serif headline-lg animate-on-scroll">완전한 맞춤형 레시피, 어떻게 완성될까요?</h2>
+        <p class="subtle animate-on-scroll" style="transition-delay: 100ms;">복잡한 과정 없이, 나만을 위한 건강 식단을 바로 시작할 수 있습니다.</p>
+        <div class="steps">
+          <div class="step animate-on-scroll">
+            <div class="num">1</div>
+            <div>
+              <h3 class="headline-md">당신을 알려주세요</h3>
+              <p class="subtle">건강 목표, 선호 음식, 못 먹는 음식, 생활 패턴까지 상세히 입력해 주세요.</p>
+            </div>
+          </div>
+          <div class="step animate-on-scroll" style="transition-delay: 150ms;">
+            <div class="num">2</div>
+            <div>
+              <h3 class="headline-md">AI가 분석합니다</h3>
+              <p class="subtle">입력하신 정보를 바탕으로 AI가 영양 균형과 개인 취향을 모두 고려한 레시피를 생성합니다.</p>
+            </div>
+          </div>
+          <div class="step animate-on-scroll" style="transition-delay: 300ms;">
+            <div class="num">3</div>
+            <div>
+              <h3 class="headline-md">전문가가 완성합니다</h3>
+              <p class="subtle">영양사와 쉐프가 최종 검증하여 맛과 영양, 실용성까지 완벽한 나만의 레시피를 완성합니다.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section trust" id="stories">
+      <div class="container">
+        <div class="text-center animate-on-scroll" style="margin-bottom: var(--space-8);">
+            <h2 class="serif headline-lg">먼저 경험해 본 분들의 이야기</h2>
+            <p class="subtle">베타 테스터로 참여한 분들의 솔직한 후기입니다.</p>
+        </div>
+        <div class="stories-grid">
+          <div class="quote animate-on-scroll">
+            <em>"처음엔 반신반의했는데, 제가 못 먹는 양파는 빼고 좋아하는 버섯 요리를 추천해 주더라고요. 억지로 식단 하는 느낌이 전혀 없어서 놀랐어요. 앞으로가 더 기대되는 서비스입니다!"</em>
+            <div class="quote-author">
+              <div class="avatar">김</div>
+              <div>
+                <strong>김미영님</strong><br>
+                <span class="subtle">베타 테스터 ⭐⭐⭐⭐⭐</span>
+              </div>
+            </div>
+          </div>
+          <div class="quote animate-on-scroll" style="transition-delay: 150ms;">
+            <em>"직장인에게 정말 최적화된 서비스예요. 매번 메뉴 고민할 필요 없고, 영양까지 챙겨지니까 너무 편해요. 제 피드백이 서비스에 반영되는 걸 보는 재미도 쏠쏠합니다."</em>
+            <div class="quote-author">
+              <div class="avatar">이</div>
+              <div>
+                <strong>이정호님</strong><br>
+                <span class="subtle">초기 사용자 ⭐⭐⭐⭐⭐</span>
+              </div>
+            </div>
+          </div>
+          <div class="quote animate-on-scroll" style="transition-delay: 300ms;">
+            <em>"매일 저녁 메뉴 고민이 가장 큰 스트레스였는데, 제 입맛에 딱 맞는 레시피를 추천해 줘서 삶의 질이 달라졌어요. 요리 시간도 짧아서 부담 없고요. 정식 출시만 기다리고 있습니다."</em>
+            <div class="quote-author">
+              <div class="avatar">박</div>
+              <div>
+                <strong>박서준님</strong><br>
+                <span class="subtle">베타 테스터 ⭐⭐⭐⭐⭐</span>
+              </div>
+            </div>
+          </div>
+          <div class="quote animate-on-scroll" style="transition-delay: 450ms;">
+            <em>"채식 위주 식단을 요청했는데, 생각보다 훨씬 다양하고 맛있는 레시피를 받아서 감동했어요. AI가 제 취향을 점점 더 잘 파악하는 게 신기해요. 친구들에게도 추천했습니다."</em>
+            <div class="quote-author">
+              <div class="avatar">최</div>
+              <div>
+                <strong>최지아님</strong><br>
+                <span class="subtle">2주 경험 ⭐⭐⭐⭐⭐</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section final-cta" id="start">
+        <div class="container">
+          <div class="panel text-center animate-on-scroll">
+            <h3 class="serif headline-lg" style="color:#fff">쉐프 캐서린의 첫 여정에 당신을 초대합니다</h3>
+            <p class="subtle" style="color:#f0f0f0; max-width: 550px; margin: 0 auto var(--space-6);">
+                쉐프 캐서린의 첫 걸음을 함께할 소중한 베타 테스터를 찾고 있습니다. 
+                솔직한 피드백과 경험담을 들려주시면, 더 완성도 높은 서비스로 보답하겠습니다.
+                <br/><em>베타 기간 동안 모든 기능을 무료로 만나보세요.</em>
+            </p>
+            <a class="btn btn-primary btn-lg" href="/survey">나만의 식단 추천받기</a>
+          </div>
+        </div>
+      </section>
+  </main>
+
+  <footer>
+    <div class="container text-center">
+      <div>© <span id="year"></span> Chef Catherine. All Rights Reserved.</div>
+    </div>
+  </footer>
+
+  <script>
+    // Footer의 현재 연도 자동 업데이트
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // Scroll Animation (반복 재생 버전)
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('is-visible');
+        } else {
+          entry.target.classList.remove('is-visible');
+        }
+      });
+    }, {
+      threshold: 0.1 // 요소가 10% 보였을 때 애니메이션 실행
+    });
+
+    const elementsToAnimate = document.querySelectorAll('.animate-on-scroll');
+    elementsToAnimate.forEach(el => observer.observe(el));
+  </script>
+</body>
+</html>
